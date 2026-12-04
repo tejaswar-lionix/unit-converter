@@ -6,6 +6,7 @@ from unit_converter import (
     convert_length,
     convert_many,
     convert_speed,
+    convert_time,
     convert_volume,
     convert_weight,
     fahrenheit_to_celsius,
@@ -71,6 +72,26 @@ class UnitTests(unittest.TestCase):
             format_conversion(1, "m", "kg")
 
 
+class TimeTests(unittest.TestCase):
+    def test_time_conversion(self):
+        self.assertEqual(convert_time(90, "sec", "min"), 1.5)
+        self.assertEqual(convert_time(2, "hr", "sec"), 7200.0)
+        self.assertEqual(convert_time(1, "day", "hr"), 24.0)
+
+    def test_unknown_time_unit_raises(self):
+        with self.assertRaises(ValueError):
+            convert_time(1, "sec", "week")
+        with self.assertRaises(ValueError):
+            convert_time(1, "week", "sec")
+
+    def test_time_dispatch(self):
+        self.assertEqual(convert(90, "SEC", "MIN"), 1.5)
+        self.assertEqual(convert(1, "DAY", "HR"), 24.0)
+
+    def test_format_time_conversion(self):
+        self.assertEqual(format_conversion(90, "sec", "min"), "90 sec = 1.5 min")
+
+
 class ParseTests(unittest.TestCase):
     def test_parse_conversion_expression(self):
         from unit_converter import parse_conversion
@@ -117,6 +138,8 @@ class ListUnitsTests(unittest.TestCase):
         units = list_units()
         self.assertIn("m", units["length"])
         self.assertIn("kg", units["weight"])
+        self.assertIn("time", units)
+        self.assertIn("min", units["time"])
         self.assertEqual(units["temperature"], ["c", "f"])
 
     def test_units_are_sorted(self):
