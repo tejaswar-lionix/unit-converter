@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert length, weight, and temperature values."""
+"""Convert length, weight, volume, speed, time, and temperature values."""
 LENGTH_FACTORS = {
     "mm": 0.001,
     "cm": 0.01,
@@ -26,6 +26,12 @@ SPEED_FACTORS = {
     "kmh": 0.2777777778,
     "mph": 0.44704,
     "kn": 0.5144444444,
+}
+TIME_FACTORS = {
+    "sec": 1.0,
+    "min": 60.0,
+    "hr": 3600.0,
+    "day": 86400.0,
 }
 
 
@@ -61,6 +67,14 @@ def convert_speed(value, from_unit, to_unit):
     return round(value * SPEED_FACTORS[from_unit] / SPEED_FACTORS[to_unit], 6)
 
 
+def convert_time(value, from_unit, to_unit):
+    if from_unit not in TIME_FACTORS:
+        raise ValueError(f"unknown time unit: {from_unit}")
+    if to_unit not in TIME_FACTORS:
+        raise ValueError(f"unknown time unit: {to_unit}")
+    return round(value * TIME_FACTORS[from_unit] / TIME_FACTORS[to_unit], 6)
+
+
 def celsius_to_fahrenheit(value):
     return round(value * 9 / 5 + 32, 2)
 
@@ -80,6 +94,8 @@ def convert(value, from_unit, to_unit):
         return convert_volume(value, source, target)
     if source in SPEED_FACTORS and target in SPEED_FACTORS:
         return convert_speed(value, source, target)
+    if source in TIME_FACTORS and target in TIME_FACTORS:
+        return convert_time(value, source, target)
     if {source, target} <= {"c", "f"}:
         if source == target:
             return round(float(value), 2)
@@ -134,5 +150,6 @@ def list_units():
         "weight": sorted(WEIGHT_FACTORS),
         "volume": sorted(VOLUME_FACTORS),
         "speed": sorted(SPEED_FACTORS),
+        "time": sorted(TIME_FACTORS),
         "temperature": ["c", "f"],
     }

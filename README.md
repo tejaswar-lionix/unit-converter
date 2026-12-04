@@ -1,6 +1,6 @@
 # unit-converter
 
-Convert length, weight, volume, speed, and temperature values.
+Convert length, weight, volume, speed, time, and temperature values.
 
 ## Usage
 
@@ -16,6 +16,7 @@ python3 -c "from unit_converter import convert_many; print(convert_many('5 km ->
 
 - Length, weight, and volume conversion with validation
 - Speed conversion across m/s, km/h, mph, and knots
+- Time conversion across seconds, minutes, hours, and days
 - Celsius and Fahrenheit conversion
 - Formatted output with format_conversion(5, 'km', 'm')
 - Expression parsing with parse_conversion('5 km -> m')
